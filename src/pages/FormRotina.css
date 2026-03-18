@@ -1,0 +1,116 @@
+/* FormRotina.css */
+.form-container {
+  padding: 16px 14px 48px;
+}
+
+.field {
+  margin-bottom: 18px;
+}
+.field-label {
+  display: block;
+  font-size: 9px;
+  color: var(--hk-text-muted);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+.field-input {
+  width: 100%;
+  background: var(--hk-surface);
+  border: 1px solid var(--hk-border-mid);
+  color: var(--hk-green);
+  font-family: var(--hk-font);
+  font-size: 13px;
+  padding: 9px 11px;
+  outline: none;
+  transition: border-color 0.15s;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.field-input:focus {
+  border-color: var(--hk-green);
+}
+select.field-input option {
+  background: #000;
+  color: var(--hk-green);
+}
+textarea.field-input {
+  resize: none;
+  line-height: 1.6;
+}
+
+/* Days */
+.days-grid {
+  display: flex;
+  gap: 5px;
+}
+.day-btn {
+  flex: 1;
+  height: 30px;
+  font-size: 8px;
+  letter-spacing: 0.5px;
+  border: 1px solid var(--hk-border-mid);
+  background: transparent;
+  color: var(--hk-text-muted);
+  font-family: var(--hk-font);
+  cursor: pointer;
+  transition: all 0.12s;
+}
+.day-btn.active {
+  border-color: var(--hk-green);
+  color: var(--hk-green);
+  background: var(--hk-green-faint);
+}
+
+/* Category preview */
+.cat-preview {
+  font-size: 10px;
+  padding: 7px 10px;
+  border: 1px solid;
+  margin-bottom: 16px;
+  letter-spacing: 1.5px;
+}
+
+/* Error */
+.form-error {
+  color: var(--hk-red);
+  font-size: 10px;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+  padding: 6px 10px;
+  border: 1px solid var(--hk-red);
+  background: #1a0000;
+}
+
+/* Save button */
+.save-btn {
+  width: 100%;
+  padding: 13px;
+  background: var(--hk-green-faint);
+  border: 1px solid var(--hk-green);
+  color: var(--hk-green);
+  font-family: var(--hk-font);
+  font-size: 12px;
+  letter-spacing: 3px;
+  cursor: pointer;
+  margin-bottom: 10px;
+  transition: background 0.12s;
+}
+.save-btn:active {
+  background: #004400;
+}
+
+/* Cancel */
+.cancel-btn {
+  display: block;
+  width: 100%;
+  text-align: center;
+  color: var(--hk-red);
+  font-size: 10px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  font-family: var(--hk-font);
+  padding: 8px;
+}

@@ -1,0 +1,171 @@
+/* ============================================================
+   AGENDA HACKER — Ionic Theme Override
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
+:root {
+  --hk-green:        #00ff41;
+  --hk-green-dim:    #00aa2e;
+  --hk-green-faint:  #003310;
+  --hk-bg:           #000000;
+  --hk-surface:      #030d03;
+  --hk-border:       #001800;
+  --hk-border-mid:   #003300;
+  --hk-text-muted:   #005500;
+  --hk-text-dim:     #003d00;
+  --hk-blue:         #00aaff;
+  --hk-orange:       #ff6600;
+  --hk-yellow:       #ffff00;
+  --hk-teal:         #00ff88;
+  --hk-pink:         #ff44ff;
+  --hk-red:          #ff3333;
+  --hk-font:         'Share Tech Mono', 'Courier New', monospace;
+
+  /* Ionic overrides */
+  --ion-background-color:             var(--hk-bg);
+  --ion-text-color:                   var(--hk-green);
+  --ion-font-family:                  var(--hk-font);
+  --ion-color-primary:                var(--hk-green);
+  --ion-color-primary-rgb:            0,255,65;
+  --ion-color-primary-contrast:       #000000;
+  --ion-color-primary-shade:          #00aa2e;
+  --ion-color-primary-tint:           #33ff66;
+  --ion-toolbar-background:           var(--hk-bg);
+  --ion-toolbar-color:                var(--hk-green);
+  --ion-tab-bar-background:           var(--hk-bg);
+  --ion-tab-bar-border-color:         var(--hk-border-mid);
+  --ion-tab-bar-color:                var(--hk-text-muted);
+  --ion-tab-bar-color-selected:       var(--hk-green);
+  --ion-item-background:              var(--hk-surface);
+  --ion-item-border-color:            var(--hk-border);
+  --ion-input-background:             var(--hk-surface);
+}
+
+/* ─── Global ─── */
+* { box-sizing: border-box; }
+body { background: var(--hk-bg) !important; }
+
+/* ─── Toolbar ─── */
+ion-toolbar {
+  --background: var(--hk-bg);
+  --border-color: var(--hk-border-mid);
+  --color: var(--hk-green);
+  letter-spacing: 3px;
+}
+ion-title {
+  font-family: var(--hk-font);
+  font-size: 16px;
+  letter-spacing: 4px;
+}
+
+/* ─── Tab Bar ─── */
+ion-tab-bar {
+  border-top: 1px solid var(--hk-border-mid);
+}
+ion-tab-button {
+  font-family: var(--hk-font);
+  font-size: 9px;
+  letter-spacing: 2px;
+  --color: var(--hk-text-muted);
+  --color-selected: var(--hk-green);
+}
+ion-tab-button ion-icon {
+  color: inherit;
+}
+
+/* ─── Content ─── */
+ion-content {
+  --background: var(--hk-bg);
+  --color: var(--hk-green);
+  font-family: var(--hk-font);
+}
+
+/* ─── Items ─── */
+ion-item {
+  --background: var(--hk-surface);
+  --color: var(--hk-green);
+  --border-color: var(--hk-border);
+  font-family: var(--hk-font);
+}
+
+/* ─── Input / Select / Textarea ─── */
+ion-input, ion-select, ion-textarea, ion-datetime {
+  --color: var(--hk-green);
+  --placeholder-color: var(--hk-text-muted);
+  --background: var(--hk-surface);
+  font-family: var(--hk-font) !important;
+  caret-color: var(--hk-green);
+}
+
+/* ─── Labels ─── */
+ion-label {
+  font-family: var(--hk-font) !important;
+  letter-spacing: 1.5px;
+  font-size: 10px !important;
+  color: var(--hk-text-muted) !important;
+  text-transform: uppercase;
+}
+
+/* ─── Buttons ─── */
+ion-button {
+  font-family: var(--hk-font);
+  letter-spacing: 2px;
+  --border-radius: 0;
+}
+
+/* ─── FAB ─── */
+ion-fab-button {
+  --background: var(--hk-bg);
+  --color: var(--hk-green);
+  --border-radius: 0;
+  border: 2px solid var(--hk-green);
+  font-size: 24px;
+}
+
+/* ─── Segment ─── */
+ion-segment {
+  --background: var(--hk-bg);
+  border-bottom: 1px solid var(--hk-border-mid);
+}
+ion-segment-button {
+  --background: transparent;
+  --background-checked: var(--hk-green-faint);
+  --color: var(--hk-text-muted);
+  --color-checked: var(--hk-green);
+  --indicator-color: var(--hk-green);
+  font-family: var(--hk-font);
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: var(--hk-bg); }
+::-webkit-scrollbar-thumb { background: var(--hk-green-faint); }
+
+/* ─── Scan line effect ─── */
+ion-content::after {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 255, 65, 0.015) 2px,
+    rgba(0, 255, 65, 0.015) 4px
+  );
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* ─── Blink cursor ─── */
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+.cursor { animation: blink 1s step-end infinite; }
+
+/* ─── Flicker ─── */
+@keyframes flicker {
+  0%,93%,100%{opacity:1} 94%{opacity:.7} 95%{opacity:1} 97%{opacity:.5} 98%{opacity:1}
+}
+.app-title { animation: flicker 6s infinite; }

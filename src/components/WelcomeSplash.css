@@ -1,0 +1,176 @@
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
+.welcome-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 99998;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000000;
+  font-family: 'Share Tech Mono', 'Courier New', monospace;
+  transition: opacity 0.5s ease;
+}
+
+.welcome-splash--exit {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Scanlines */
+.welcome-splash::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 255, 65, 0.018) 2px,
+    rgba(0, 255, 65, 0.018) 4px
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Corner brackets */
+.welcome-splash__corner {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  opacity: 0.4;
+}
+.welcome-splash__corner--tl { top: 20px; left: 20px; border-top: 1px solid #00ff41; border-left: 1px solid #00ff41; }
+.welcome-splash__corner--tr { top: 20px; right: 20px; border-top: 1px solid #00ff41; border-right: 1px solid #00ff41; }
+.welcome-splash__corner--bl { bottom: 20px; left: 20px; border-bottom: 1px solid #00ff41; border-left: 1px solid #00ff41; }
+.welcome-splash__corner--br { bottom: 20px; right: 20px; border-bottom: 1px solid #00ff41; border-right: 1px solid #00ff41; }
+
+/* Scrolling matrix rain effect */
+.welcome-splash__matrix {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.matrix-col {
+  position: absolute;
+  top: -100%;
+  font-size: 11px;
+  color: rgba(0, 255, 65, 0.12);
+  line-height: 1.4;
+  animation: matrixFall linear infinite;
+  animation-duration: calc(var(--spd) * 1s);
+  animation-delay: calc(var(--dly) * -1s);
+  letter-spacing: 0;
+  user-select: none;
+}
+
+@keyframes matrixFall {
+  to { transform: translateY(200vh); }
+}
+
+/* Content */
+.welcome-splash__content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.welcome-splash__content--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.welcome-splash__sys {
+  font-size: 9px;
+  color: #004400;
+  letter-spacing: 3px;
+  margin-bottom: 32px;
+}
+
+.welcome-splash__greeting {
+  font-size: 11px;
+  color: #005500;
+  letter-spacing: 4px;
+  margin-bottom: 10px;
+}
+
+.welcome-splash__name {
+  font-size: 52px;
+  font-weight: normal;
+  color: #00ff41;
+  letter-spacing: 16px;
+  margin: 0 0 4px 16px;
+  line-height: 1;
+  text-shadow: 0 0 20px rgba(0, 255, 65, 0.5);
+  animation: nameFlicker 4s ease-in-out infinite;
+}
+
+@keyframes nameFlicker {
+  0%,90%,100% { opacity: 1; }
+  92% { opacity: 0.6; }
+  94% { opacity: 1; }
+  96% { opacity: 0.4; }
+  97% { opacity: 1; }
+}
+
+.welcome-splash__line {
+  width: 180px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #00ff41, transparent);
+  margin: 18px 0;
+  opacity: 0.5;
+}
+
+.welcome-splash__sub {
+  font-size: 9px;
+  color: #003d00;
+  letter-spacing: 3px;
+}
+
+.welcome-splash__sub em {
+  color: #00aa2e;
+  font-style: normal;
+}
+
+.welcome-splash__status {
+  margin-top: 40px;
+  font-size: 9px;
+  color: #003300;
+  letter-spacing: 2px;
+  height: 14px;
+}
+
+.welcome-splash__status span {
+  color: #00ff41;
+}
+
+/* Loading bar */
+.welcome-splash__bar-wrap {
+  margin-top: 10px;
+  width: 160px;
+  height: 2px;
+  background: #001200;
+}
+
+.welcome-splash__bar-fill {
+  height: 100%;
+  background: #00ff41;
+  width: 0%;
+  animation: loadBar 1.8s ease-out forwards;
+  animation-delay: 0.4s;
+}
+
+@keyframes loadBar {
+  0%   { width: 0%; }
+  60%  { width: 80%; }
+  100% { width: 100%; }
+}

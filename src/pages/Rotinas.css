@@ -1,0 +1,93 @@
+/* Rotinas.css */
+.db-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 9px;
+  color: var(--hk-text-muted);
+  letter-spacing: 2px;
+  padding: 10px 14px 8px;
+  border-bottom: 1px solid var(--hk-border);
+}
+.db-count { color: var(--hk-green); }
+
+.rotina-row {
+  margin: 7px 10px;
+  padding: 10px 12px;
+  background: var(--hk-surface);
+  border: 1px solid var(--hk-border);
+  border-left: 2px solid var(--cat-color, var(--hk-green));
+}
+.row-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+.row-info { flex: 1; }
+.row-title {
+  font-size: 13px;
+  color: var(--hk-green);
+  letter-spacing: 0.5px;
+  margin-bottom: 3px;
+}
+.row-meta {
+  font-size: 9px;
+  color: var(--hk-text-muted);
+  letter-spacing: 1px;
+}
+.row-sep  { color: var(--hk-border-mid); }
+.row-desc {
+  font-size: 9px;
+  color: var(--hk-text-dim);
+  margin-top: 2px;
+}
+.row-actions {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.act-btn {
+  padding: 3px 8px;
+  font-size: 9px;
+  border: 1px solid;
+  background: transparent;
+  cursor: pointer;
+  font-family: var(--hk-font);
+  letter-spacing: 1px;
+}
+.btn-blue { color: var(--hk-blue); border-color: var(--hk-blue); }
+.btn-blue:active { background: #001122; }
+.btn-red  { color: var(--hk-red);  border-color: var(--hk-red);  }
+.btn-red:active  { background: #1a0000; }
+
+.days-row {
+  display: flex;
+  gap: 4px;
+  margin-top: 8px;
+}
+.day-chip {
+  flex: 1;
+  height: 18px;
+  font-size: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--hk-border);
+  color: var(--hk-text-dim);
+  letter-spacing: 0.5px;
+}
+.day-chip.on {
+  background: var(--hk-green-faint);
+  color: var(--hk-green);
+}
+
+.empty-db {
+  text-align: center;
+  padding: 48px 20px;
+  color: var(--hk-text-dim);
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  line-height: 2.4;
+}
+.empty-hint { color: var(--hk-green); margin-top: 8px; }
